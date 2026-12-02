@@ -1,0 +1,6 @@
+// 固定値を変更する際に一括修正できるので保守性が上がる
+@mixin layout-style($height, $width, $color) {
+  height: $height;
+  width: $width;
+  background-color: $color;
+}
