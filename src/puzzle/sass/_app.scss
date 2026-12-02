@@ -1,13 +1,13 @@
 @use "variable" as v;
 @use "mixin" as m;
 
-header {
+.header {
   @include m.layout-style(100px, 400px, v.$navy);
 
   position: relative;
 
   // 3色のボックスを囲む白い領域
-  .header__box {
+  &__box {
     position: absolute;
     top: 20px;
     right: 20px;
@@ -18,7 +18,7 @@ header {
     background-color: v.$white;
 
     // 各色のボックス
-    .header__item {
+    &__item {
       width: 40px;
       height: 40px;
     }
@@ -29,15 +29,15 @@ header {
   display: flex;
 }
 
-aside {
+.aside {
   @include m.layout-style(250px, 150px, v.$green);
 }
 
-main {
+.main {
   @include m.layout-style(250px, 250px, v.$red);
 
   // 3色ボックス
-  .main__box {
+  &__box {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -45,13 +45,13 @@ main {
     margin-left: 40px;
 
     // 白い枠
-    .main__item {
+    &__item {
       width: max-content;
       padding: 5px;
       background-color: v.$white;
 
       // 各色のボックス
-      .main__unit {
+      &__unit {
         width: 140px;
         height: 40px;
       }
@@ -59,17 +59,17 @@ main {
   }
 }
 
-footer {
+.footer {
   @include m.layout-style(100px, 400px, v.$brown);
 }
 
 // 3色の背景色を自動生成
-@each $name in v.$classNames {
+@each $className in v.$classNames {
   // クラス名がリストの何番目か取得
-  $index_key: index(v.$classNames, $name);
+  $index_key: index(v.$classNames, $className);
 
   // .purple、.orange、.blueを生成
-  .#{$name} {
+  .#{$className} {
     // 同じ番号の色を取得
     background-color: nth(v.$buttonColor, $index_key);
   }
