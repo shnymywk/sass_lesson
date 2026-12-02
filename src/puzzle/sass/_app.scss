@@ -18,7 +18,7 @@ header {
     background-color: v.$white;
 
     // 各色のボックス
-    > div {
+    .header__item {
       width: 40px;
       height: 40px;
     }
@@ -51,7 +51,7 @@ main {
       background-color: v.$white;
 
       // 各色のボックス
-      > div {
+      .main__unit {
         width: 140px;
         height: 40px;
       }
