@@ -1,0 +1,76 @@
+@use "variable" as v;
+@use "mixin" as m;
+
+header {
+  @include m.layout-style(100px, 400px, v.$navy);
+
+  position: relative;
+
+  // 3色のボックスを囲む白い領域
+  .header__box {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background-color: v.$white;
+
+    // 各色のボックス
+    > div {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
+
+.container {
+  display: flex;
+}
+
+aside {
+  @include m.layout-style(250px, 150px, v.$green);
+}
+
+main {
+  @include m.layout-style(250px, 250px, v.$red);
+
+  // 3色ボックス
+  .main__box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 40px;
+    margin-left: 40px;
+
+    // 白い枠
+    .main__item {
+      width: max-content;
+      padding: 5px;
+      background-color: v.$white;
+
+      // 各色のボックス
+      > div {
+        width: 140px;
+        height: 40px;
+      }
+    }
+  }
+}
+
+footer {
+  @include m.layout-style(100px, 400px, v.$brown);
+}
+
+// 3色の背景色を自動生成
+@each $name in v.$classNames {
+  // クラス名がリストの何番目か取得
+  $index_key: index(v.$classNames, $name);
+
+  // .purple、.orange、.blueを生成
+  .#{$name} {
+    // 同じ番号の色を取得
+    background-color: nth(v.$buttonColor, $index_key);
+  }
+}

@@ -1,0 +1,7 @@
+@use "variable";
+
+@mixin layout-style($height, $width, $color) {
+  height: $height;
+  width: $width;
+  background-color: $color;
+}
